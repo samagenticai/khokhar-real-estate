@@ -79,25 +79,25 @@ section[id],main[id]{scroll-margin-top:96px}
   will-change:transform;pointer-events:none;
 }
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:80px}
-.brand{display:flex;align-items:center;gap:12px;min-width:230px}
-/* Preserved emblem crop from supplied business card */
+.brand{display:flex;align-items:center;gap:12px;min-width:236px}
+/* Authentic Khokhar emblem extracted cleanly from the business card */
 .brand-mark{
-  display:block;width:54px;height:54px;flex:none;border-radius:50%;
+  display:block;width:62px;height:62px;flex:none;border-radius:50%;
   background-color:#fff;
-  background-image:url('assets/khokhar-business-card.webp');
+  background-image:url('assets/khokhar-logo.png');
   background-repeat:no-repeat;
-  background-size:421% auto;
-  background-position:91.5% 95.5%;
-  box-shadow:0 0 0 1px #e2e2e0;
+  background-size:cover;
+  background-position:center;
+  box-shadow:0 3px 12px rgba(24,32,44,.12),0 0 0 1px #e4e2dc;
   overflow:hidden;
 }
-.brand-mark-sm{width:44px;height:44px;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
-.brand-mark-card{width:48px;height:48px;box-shadow:0 0 0 2px rgba(255,255,255,.2)}
-.brand-mark-footer{width:46px;height:46px;box-shadow:0 0 0 2px rgba(255,255,255,.16)}
+.brand-mark-sm{width:50px;height:50px;box-shadow:0 0 0 2px rgba(255,255,255,.22)}
+.brand-mark-card{width:54px;height:54px;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.brand-mark-footer{width:52px;height:52px;box-shadow:0 0 0 2px rgba(255,255,255,.2)}
 
-.brand-type{display:flex;flex-direction:column;gap:2px;white-space:nowrap}
-.brand-type strong{font-size:19px;letter-spacing:.12em;line-height:1;font-weight:900;color:var(--ink)}
-.brand-type small{font-size:9px;letter-spacing:.17em;line-height:1.35;font-weight:700;color:var(--muted)}
+.brand-type{display:flex;flex-direction:column;gap:3px;white-space:nowrap}
+.brand-type strong{font-size:20px;letter-spacing:.1em;line-height:1;font-weight:900;color:var(--ink)}
+.brand-type small{font-size:10.5px;letter-spacing:.12em;line-height:1.2;font-weight:700;color:#4f5963}
 
 .desktop-nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,30px);margin-left:auto}
 .desktop-nav a{
@@ -187,10 +187,6 @@ h1 em,h2 em{
   display:flex;align-items:center;gap:13px;color:#e9e7e2;font-size:11px;letter-spacing:.09em;
 }
 .caption-rule{width:32px;height:1px;background:var(--orange)}
-.hero-index{
-  position:absolute;right:max(36px,calc((100vw - var(--max))/2));
-  bottom:30px;color:#fff;font-size:11px;letter-spacing:.2em;
-}
 
 /* ========================================================
    QUICK-INTENT ACTION BAR (Always 3-up horizontal strip!)
@@ -220,7 +216,7 @@ h1 em,h2 em{
   margin-left:auto;color:var(--orange-dark);font-size:17px;
   transition:transform .2s;
 }
-.intent-item:hover .intent-arrow{transform:translate(2px,-2px)}
+.intent-item:hover .intent-arrow{transform:translateY(3px)}
 
 /* ========================================================
    SHARED SECTION LAYOUT
@@ -249,11 +245,14 @@ h1 em,h2 em{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;
 }
 .property-card{
-  display:flex;flex-direction:column;
+  position:relative;display:flex;flex-direction:column;cursor:pointer;
   background:var(--white);border:1px solid var(--line);
   border-radius:var(--radius-md);overflow:hidden;
   box-shadow:var(--shadow-sm);
   transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+.property-card:focus-within{
+  outline:3px solid var(--orange);outline-offset:3px;
 }
 .property-card:hover{
   transform:translateY(-6px);
@@ -272,7 +271,7 @@ h1 em,h2 em{
   transition:transform .5s cubic-bezier(.22,1,.36,1);
 }
 .photo-one{background-position:0% center}
-.photo-two{background-position:50% center}
+.photo-two{background-image:url('assets/interior-concept.jpg');background-size:cover;background-position:center}
 .photo-three{background-position:100% center}
 .property-card:hover .property-photo{transform:scale(1.06)}
 
@@ -310,16 +309,23 @@ h1 em,h2 em{
   font-size:11px;font-weight:600;color:#414a54;
 }
 .property-foot{
-  display:flex;align-items:center;justify-content:space-between;
   margin-top:auto;padding-top:15px;border-top:1px solid var(--line);
 }
-.property-foot>span{font-size:12px;font-weight:700;color:var(--muted)}
+.property-link{
+  display:flex;align-items:center;justify-content:space-between;width:100%;
+  font-size:13px;font-weight:700;color:var(--muted);transition:color .2s;
+}
+.property-link::after{
+  content:"";position:absolute;inset:0;z-index:2;
+}
+.property-link:focus-visible{outline:none}
+.property-card:hover .property-link{color:var(--orange-dark)}
 .card-arrow{
   width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
   border:1px solid var(--line);color:var(--ink);font-size:17px;
   transition:background .2s,border-color .2s,color .2s,transform .2s;
 }
-.property-card:hover .card-arrow,.card-arrow:hover{
+.property-card:hover .card-arrow{
   background:var(--orange);border-color:var(--orange);color:#181d25;transform:translate(1px,-1px);
 }
 .demo-note{
@@ -492,18 +498,14 @@ h1 em,h2 em{
   font-size:11.5px;font-weight:600;color:#d6f7e2;
 }
 
-.bp-sectors{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
-.bp-sectors small{font-size:11px;font-weight:700;color:#99a3b2;text-transform:uppercase;letter-spacing:.08em;margin-right:2px}
-.bp-sectors b{
-  padding:4px 10px;border-radius:999px;
-  background:rgba(255,255,255,.07);font-size:11px;font-weight:600;color:#e7ecf2;
-}
-
 .bp-cta{
   display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
   padding-top:16px;border-top:1px solid rgba(255,255,255,.1);
 }
 .bp-cta>span{font-size:13px;color:#c5ccd6}
+.bp-disclaimer{
+  margin:14px 0 0;font-size:12px;color:var(--muted);text-align:center;line-height:1.5;
+}
 
 /* Lahore Areas Strip */
 .areas-strip{
@@ -530,6 +532,12 @@ h1 em,h2 em{
    NEW UNIQUE SECTION: CONSTRUCTION PACKAGES & BUILD ROADMAP
    ======================================================== */
 .packages-section{background:var(--white)}
+.rate-banner{
+  margin:-14px 0 24px;padding:12px 16px;border-radius:12px;
+  background:var(--orange-soft);border:1px solid #f4cfa9;
+  font-size:13px;line-height:1.5;color:#4a3524;
+}
+.rate-banner strong{color:var(--ink)}
 .pkg-switcher{position:relative}
 .pkg-radio{position:absolute;opacity:0;pointer-events:none}
 .pkg-toggle{display:none}
@@ -550,6 +558,9 @@ h1 em,h2 em{
   border:1.5px solid rgba(250,132,40,.55);color:#fff;
   box-shadow:var(--shadow-lg);
 }
+.pkg-meta-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
 .pkg-badge{
   display:inline-block;padding:5px 11px;border-radius:999px;
   background:var(--white);border:1px solid var(--line);
@@ -558,6 +569,10 @@ h1 em,h2 em{
 .pkg-badge-hot{
   background:rgba(250,132,40,.18);border-color:rgba(250,132,40,.4);color:var(--orange);
 }
+.pkg-rate-tag{
+  font-size:11px;font-weight:700;color:var(--muted);
+}
+.pkg-rate-dark{color:#cbd3df}
 .pkg-head h3{margin:14px 0 8px;font-size:26px;font-weight:700;letter-spacing:-.03em}
 .pkg-head p{margin:0 0 22px;font-size:14px;line-height:1.55;color:var(--muted)}
 .pkg-card-turnkey .pkg-head p{color:#b9c2cf}
@@ -618,7 +633,7 @@ h1 em,h2 em{
   width:44px;height:44px;flex:none;border-radius:11px;display:grid;place-items:center;
   background:var(--orange-soft);color:var(--orange-dark);
   transition:background .2s,color .2s;
-}
+} 
 .service-row:hover .service-icon{background:var(--orange);color:#181d25}
 .service-body{flex:1;min-width:0}
 .service-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
@@ -757,10 +772,10 @@ h1 em,h2 em{
 }
 .footer-brand{display:inline-flex;align-items:center;gap:12px}
 .footer-brand-type strong{
-  display:block;color:#fff;font-size:18px;font-weight:900;letter-spacing:.12em;line-height:1;
+  display:block;color:#fff;font-size:19px;font-weight:900;letter-spacing:.1em;line-height:1;
 }
 .footer-brand-type small{
-  display:block;color:#9da6b3;font-size:8.5px;font-weight:700;letter-spacing:.17em;margin-top:4px;
+  display:block;color:#b2bbc7;font-size:10px;font-weight:700;letter-spacing:.12em;margin-top:4px;
 }
 .footer-about p{
   margin:16px 0 20px;font-size:13px;line-height:1.65;max-width:290px;color:#a5aebc;
@@ -788,7 +803,7 @@ h1 em,h2 em{
 
 .footer-bottom{
   display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  padding:22px 150px 28px 0;border-top:1px solid rgba(255,255,255,.09);
+  padding:22px 0 88px;border-top:1px solid rgba(255,255,255,.09);
   font-size:12px;color:#8e97a5;
 }
 .footer-bottom-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -842,10 +857,13 @@ h1 em,h2 em{
    ======================================================== */
 @media(max-width:1080px){
   .container{width:min(calc(100% - 48px),var(--max))}
-  .desktop-nav{gap:18px}
-  .brand{min-width:200px}
-  .brand-mark{width:48px;height:48px}
-  .brand-type strong{font-size:17px}
+  .desktop-nav{gap:15px}
+  .desktop-nav a{font-size:12.5px}
+  .brand{min-width:198px}
+  .brand-mark{width:52px;height:52px}
+  .brand-type strong{font-size:18px}
+  .brand-type small{font-size:9.5px;letter-spacing:.1em}
+  .header-cta{padding:0 14px;gap:10px}
   .bp-panel{grid-template-columns:1fr}
   .bp-canvas{min-height:360px;border-right:0;border-bottom:1px solid rgba(255,255,255,.08)}
   .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px}
@@ -940,10 +958,10 @@ h1 em,h2 em{
   .topbar-inner{justify-content:center;min-height:32px}
   .topbar-loc,.topbar-sep,.topbar-secondary{display:none}
   .header-inner{height:66px}
-  .brand{min-width:0;gap:9px}
-  .brand-mark{width:44px;height:44px}
-  .brand-type strong{font-size:16px}
-  .brand-type small{font-size:8px;letter-spacing:.11em}
+  .brand{min-width:0;gap:10px}
+  .brand-mark{width:50px;height:50px}
+  .brand-type strong{font-size:17.5px}
+  .brand-type small{font-size:9.5px;letter-spacing:.09em}
 
   /* Hero mobile polish */
   .hero{min-height:590px;align-items:flex-end}
@@ -958,7 +976,6 @@ h1 em,h2 em{
   .hero p{font-size:14px;line-height:1.68;margin-bottom:24px}
   .hero-actions{gap:18px}
   .hero-caption{bottom:22px;font-size:10px}
-  .hero-index{display:none}
 
   /* Intent bar stays compact 3-up horizontal grid on mobile! */
   .intent-section{padding:16px 0}
@@ -1035,7 +1052,7 @@ h1 em,h2 em{
   .footer-grid{grid-template-columns:1fr;gap:28px;padding:46px 0 32px}
   .footer-bottom{
     flex-direction:column;align-items:flex-start;gap:14px;
-    padding:20px 0 84px;
+    padding:20px 0 92px;
   }
 
   /* Clean Circular WhatsApp Badge on Mobile */
@@ -1063,19 +1080,26 @@ h1 em,h2 em{
 /* ========================================================
    FRAMER-MOTION-STYLE SCROLL REVEALS & SUBTLE TEXT DRIFT
    ======================================================== */
+/* Fast, immediate CSS hero entrance — zero blank delay on slow devices */
+.hero-anim{
+  animation:heroEnter .34s var(--ease-framer) var(--h-delay,0ms) both;
+}
+@keyframes heroEnter{
+  from{opacity:.18;transform:translate3d(0,10px,0)}
+  to{opacity:1;transform:none}
+}
+
 .motion-ready [data-motion]:not(.motion-done),
-.motion-ready [data-motion-hero]:not(.motion-done),
 .motion-ready [data-motion-group]:not(.motion-done) [data-motion-item]{
   transition:
-    opacity .72s var(--ease-framer) var(--m-delay,0ms),
-    transform .78s var(--ease-framer) var(--m-delay,0ms);
+    opacity .68s var(--ease-framer) var(--m-delay,0ms),
+    transform .74s var(--ease-framer) var(--m-delay,0ms);
   will-change:opacity,transform;
 }
 .motion-ready [data-motion]:not(.is-visible),
-.motion-ready [data-motion-hero]:not(.is-visible),
 .motion-ready [data-motion-group]:not(.is-visible) [data-motion-item]{
   opacity:0;
-  transform:translate3d(0,20px,0);
+  transform:translate3d(0,18px,0);
 }
 .motion-ready [data-scroll-drift].motion-done{
   transform:translate3d(0,var(--scroll-y,0px),0);
@@ -1085,17 +1109,16 @@ h1 em,h2 em{
 
 @media(max-width:680px){
   .motion-ready [data-motion]:not(.is-visible),
-  .motion-ready [data-motion-hero]:not(.is-visible),
   .motion-ready [data-motion-group]:not(.is-visible) [data-motion-item]{
-    transform:translate3d(0,14px,0);
+    transform:translate3d(0,12px,0);
   }
 }
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  .hero-anim{animation:none!important;opacity:1!important;transform:none!important}
   .motion-ready [data-motion],
-  .motion-ready [data-motion-hero],
   .motion-ready [data-motion-group] [data-motion-item]{opacity:1!important;transform:none!important}
   .scroll-progress{display:none}
 }

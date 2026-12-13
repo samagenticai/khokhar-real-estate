@@ -41,18 +41,8 @@
   function reveal(el) {
     if (el.classList.contains('is-visible')) return;
     el.classList.add('is-visible');
-    markDoneLater(el, 1150);
+    markDoneLater(el, 1100);
   }
-
-  /* Trigger hero choreography cleanly on initial paint */
-  var heroTargets = document.querySelectorAll('[data-motion-hero]');
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () {
-      heroTargets.forEach(function (el) {
-        reveal(el);
-      });
-    });
-  });
 
   /* Scroll-triggered reveals (once: true, restrained viewport threshold) */
   var revealNodes = Array.prototype.slice.call(
